@@ -76,8 +76,15 @@ describe('Kontrakan Izzara interactions', () => {
     });
   });
 
-  it('tidak ada iframe peta, kartu lokasi statis tampil', () => {
-    expect(document.querySelectorAll('iframe').length).toBe(0);
+  it('embed Google Maps asli tampil di situs live', () => {
+    const frames = document.querySelectorAll('iframe.map-frame');
+    expect(frames.length).toBe(1);
+    const src = frames[0].getAttribute('src') ?? '';
+    expect(src).toContain('https://www.google.com/maps?q=');
+    expect(decodeURIComponent(src)).toContain('Cluster Izzara Serpong, Pamulang, Tangerang Selatan');
+    expect(src).toContain('output=embed');
+    expect(frames[0].getAttribute('title')).toContain('Cluster Izzara Serpong');
+    expect(frames[0].getAttribute('loading')).toBe('lazy');
     expect(document.body.textContent).toContain('Buka Google Maps');
   });
 });

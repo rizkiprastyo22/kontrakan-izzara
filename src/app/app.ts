@@ -178,12 +178,7 @@ import { initKontrakan } from './kontrakan-logic';
         </div>
         <div class="loc-grid">
           <div class="map-box">
-            <div class="map-placeholder" role="img" aria-label="Ilustrasi titik lokasi Cluster Izzara Serpong di Pamulang">
-              <span class="map-pin" data-icon="map-pin" data-size="34"></span>
-              <strong>Cluster Izzara Serpong</strong>
-              <span>Pamulang, Tangerang Selatan</span>
-              <span class="map-placeholder-note">Buka Google Maps untuk titik lokasi dan rute paling akurat.</span>
-            </div>
+            <iframe class="map-frame" title="Peta lokasi Cluster Izzara Serpong, Pamulang, Tangerang Selatan" src="https://www.google.com/maps?q=Cluster%20Izzara%20Serpong%2C%20Pamulang%2C%20Tangerang%20Selatan&amp;z=15&amp;output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
             <div class="map-foot">
               <div><div class="label-sm">Lokasi Unit</div><div style="font-size:14px;font-weight:600;">Cluster Izzara Serpong, Pamulang, Tangerang Selatan</div></div>
               <a href="https://share.google/zXK6r8Z4RTMPcwkiP" target="_blank" rel="noopener noreferrer" class="btn-primary" style="min-height:44px;padding:10px 18px;font-size:13px;">

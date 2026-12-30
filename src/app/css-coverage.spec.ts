@@ -54,20 +54,21 @@ describe('CSS visual parity coverage', () => {
     expect(orphans).toEqual([]);
   });
 
-  it('mobile focal, map card, splash and scrollspy rules survive', () => {
+  it('mobile focal, map embed, splash and scrollspy rules survive', () => {
     for (const needle of [
       '.focal-kitchen { object-position: center 74% !important; }',
       'max-height: min(560px, 72svh)',
       '.nav-links a.is-active',
       '@media (hover:hover) and (pointer:fine)',
+      '.map-frame',
       '.preloader',
       '.faq-item',
     ]) expect(css, needle).toContain(needle);
   });
 
-  it('no forbidden separators, internal text, iframe or inline handlers', () => {
+  it('no forbidden separators, internal text or inline handlers', () => {
     const all = template + logic;
-    for (const needle of ['·', '—', '–', 'In plain words', 'Plainly', 'Bahasa awamnya', '<iframe', 'onclick=', 'Bahan Presentasi', 'MoSCoW']) {
+    for (const needle of ['·', '—', '–', 'In plain words', 'Plainly', 'Bahasa awamnya', 'onclick=', 'Bahan Presentasi', 'MoSCoW']) {
       expect(all, needle).not.toContain(needle);
     }
   });
