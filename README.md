@@ -16,4 +16,4 @@ npx ng build --base-href /kontrakan-izzara/
 npm test
 ```
 
-Foto ruangan ada di `public/assets/`. Deploy GitHub Pages memakai workflow `.github/workflows/deploy-pages.yml` dengan base href `/kontrakan-izzara/`.
+Foto ruangan ada di `public/assets/` sebagai SVG berisi JPEG teroptimasi tertanam base64, supaya bisa di-push lewat jalur teks dan tampil di GitHub Pages tanpa upload biner manual. Deploy GitHub Pages memakai workflow `.github/workflows/deploy-pages.yml` dengan base href `/kontrakan-izzara/`.

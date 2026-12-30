@@ -63,7 +63,7 @@ export const IZZARA_CONTENT: any = {
       tag: 'Sudah Terpasang',
       title: 'Aroma kopi pagi pertama di meja bar sendiri',
       desc: 'Cahaya pagi masuk lembut dari arah pintu belakang. Anda menyalakan kompor tanam, menyiapkan sarapan hangat, lalu duduk santai di meja bar bersama pasangan sebelum aktivitas dimulai, tanpa perlu keluar biaya tukang kitchen set.',
-      src: 'assets/kitchen-set.jpg',
+      src: 'assets/kitchen-set.svg',
       focal: 'focal-kitchen',
       isLandscape: false
     },
@@ -74,7 +74,7 @@ export const IZZARA_CONTENT: any = {
       tag: 'Fasad & Carport',
       title: 'Kendaraan selalu teduh, berangkat kerja lebih santai',
       desc: 'Motor atau mobil tidak kepanasan maupun kehujanan di bawah kanopi carport. Keluar dari gerbang cluster yang tertata, jalan menuju Stasiun KRL Rawa Buntu atau Tol BSD terasa dekat dan hemat tenaga.',
-      src: 'assets/hero-facade.jpg',
+      src: 'assets/hero-facade.svg',
       focal: 'focal-facade',
       isLandscape: true
     },
@@ -85,7 +85,7 @@ export const IZZARA_CONTENT: any = {
       tag: 'Ruang Keluarga',
       title: 'Kerja dan istirahat siang terasa lapang di ruang tengah',
       desc: 'Saat jeda makan siang atau WFH, ruang tengah yang terbuka memberi napas lega tanpa sekat sempit seperti apartemen studio. Udara mengalir bersih dari depan hingga dapur belakang.',
-      src: 'assets/living-room.jpg',
+      src: 'assets/living-room.svg',
       focal: 'focal-living',
       isLandscape: false
     },
@@ -96,7 +96,7 @@ export const IZZARA_CONTENT: any = {
       tag: 'Kamar Kedua',
       title: 'Sudut fokus yang hening plus ruang laundry sendiri',
       desc: 'Kamar kedua dengan jendela berteralis dan gorden tertutup rapat menjaga konsentrasi saat rapat sore atau menemani anak bermain. Di bagian belakang, ruang multifungsi menampung aktivitas cuci dan olahraga harian.',
-      src: 'assets/bedroom-secondary.jpg',
+      src: 'assets/bedroom-secondary.svg',
       focal: 'focal-bedroom-secondary',
       isLandscape: false
     },
@@ -107,7 +107,7 @@ export const IZZARA_CONTENT: any = {
       tag: 'Kamar Mandi',
       title: 'Bilas penat seharian di lingkungan cluster yang senyap',
       desc: 'Jalan paving block di depan rumah terasa akrab selepas maghrib. Kamar mandi berkeramik putih bersih dengan shower dan air pompa jet pump plus toren langsung menyegarkan tubuh, tanpa repot tagihan PDAM.',
-      src: 'assets/bathroom.jpg',
+      src: 'assets/bathroom.svg',
       focal: 'focal-bathroom',
       isLandscape: false
     },
@@ -118,7 +118,7 @@ export const IZZARA_CONTENT: any = {
       tag: 'Kamar Utama',
       title: 'Kamar tidur bersih siap Anda tata menjadi versi ternyaman',
       desc: 'Setelah lampu utama diredupkan, lingkungan cluster terasa hening jauh dari bising jalan besar. Kamar utama yang sudah bergorden ini siap Anda isi kasur dan pendingin favorit pilihan sendiri agar tidur malam benar-benar nyenyak.',
-      src: 'assets/bedroom-master.jpg',
+      src: 'assets/bedroom-master.svg',
       focal: 'focal-bedroom-master',
       isLandscape: false
     }

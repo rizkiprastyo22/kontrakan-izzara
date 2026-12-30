@@ -97,7 +97,7 @@ import { initKontrakan } from './kontrakan-logic';
 
           <div id="heroStage" class="hero-stage">
             <div class="hero-img-wrap" data-action="hero-lightbox" role="button" tabindex="0" aria-label="Perbesar foto fasad depan">
-              <img id="heroImg" src="assets/hero-facade.jpg" width="1280" height="960" fetchpriority="high" alt="Tampak depan rumah Cluster Izzara Serpong Pamulang" />
+              <img id="heroImg" src="assets/hero-facade.svg" width="1280" height="960" fetchpriority="high" alt="Tampak depan rumah Cluster Izzara Serpong Pamulang" />
             </div>
           </div>
         </div>
@@ -140,7 +140,7 @@ import { initKontrakan } from './kontrakan-logic';
           <div id="roomTourList" class="room-tour-list"></div>
           <div class="room-tour-visual">
             <div id="tourFrame" class="tour-frame" data-action="tour-lightbox" role="button" tabindex="0" aria-label="Perbesar foto ruangan">
-              <img id="tourImg" src="assets/kitchen-set.jpg" width="900" height="1600" alt="Pagi di Dapur Cluster Izzara" />
+              <img id="tourImg" src="assets/kitchen-set.svg" width="900" height="1600" alt="Pagi di Dapur Cluster Izzara" />
             </div>
             <div class="tour-bar">
               <div>
