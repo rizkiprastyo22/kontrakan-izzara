@@ -394,24 +394,47 @@ function initAnimations() {
   window.addEventListener('resize', syncProgress, { passive: true });
   syncProgress();
 
-  // Reveal sekali jalan, setara ScrollTrigger once true + clearProps
+  // Reveal fade in sekali jalan untuk SEMUA section utama, setara
+  // ScrollTrigger once true + clearProps. Bug 2026-12-30: daftar lama
+  // hanya lima kelompok elemen sehingga kepala section dan section
+  // suasana, gaya hidup, lokasi, kalkulator, dan FAQ tidak pernah
+  // diobserve, dan tanpa state awal tersembunyi animasi WAAPI baru
+  // jalan setelah elemen sudah terlihat. Sekarang state awal hanya
+  // dipasang JS lewat class reveal, jadi bila JS atau
+  // IntersectionObserver gagal konten tetap tampil apa adanya.
   const revealTargets = [
-    ...document.querySelectorAll('#compareGrid, .compare-bridge, #priceRevealCard, .honest-cell, #contactsGrid > .panel')
+    ...document.querySelectorAll([
+      'main section .section-head',
+      '#compareGrid, .compare-bridge',
+      '#dayPills, .room-step, .room-tour-visual',
+      '#lifestyleTabs, #lifestyleBox',
+      '.loc-grid',
+      '#priceRevealCard, .honest-cell, .calc-grid',
+      '.faq-item',
+      '#contactsGrid > .panel',
+      '.site-footer .footer-grid',
+    ].join(', '))
   ];
+  const showRevealed = (el) => {
+    el.classList.add('is-revealed');
+    el.dataset.revealed = 'true';
+  };
   if (!reducedMotion() && 'IntersectionObserver' in window) {
+    revealTargets.forEach((el) => el.classList.add('reveal'));
     const io = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
+        // Elemen yang sudah terlewati di atas viewport saat halaman
+        // dimuat ulang di posisi scroll tengah langsung ditampilkan,
+        // tidak boleh tertinggal tersembunyi.
+        const passed = entry.boundingClientRect && entry.boundingClientRect.bottom <= 0;
+        if (!entry.isIntersecting && !passed) return;
         io.unobserve(entry.target);
-        entry.target.dataset.revealed = 'true';
-        animateNative(entry.target,
-          [{ transform: 'translateY(22px)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1 }],
-          { duration: 600 });
+        showRevealed(entry.target);
       });
-    }, { threshold: 0.12, rootMargin: '0px 0px -12% 0px' });
+    }, { threshold: 0, rootMargin: '0px 0px -10% 0px' });
     revealTargets.forEach((el) => io.observe(el));
   } else {
-    revealTargets.forEach((el) => { el.dataset.revealed = 'true'; });
+    revealTargets.forEach(showRevealed);
   }
 
   // Desktop sticky room tour scroll sync, deterministik

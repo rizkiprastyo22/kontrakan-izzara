@@ -136,7 +136,15 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .preloader-brand { animation: splashRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
 .preloader-sub { animation: splashRise 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both; }
 .preloader-fill { animation: splashFill 0.88s cubic-bezier(0.45, 0, 0.55, 1) forwards; }
+/* Reveal fade in per section, sekali jalan. Class reveal hanya
+   dipasang JS setelah render, jadi tanpa JS konten tetap tampil.
+   Transform tidak menggeser layout dan dibersihkan saat selesai,
+   setara clearProps. */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity, transform; }
+.reveal.is-revealed { opacity: 1; transform: none; will-change: auto; }
+.is-revealed { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
   .preloader { display: none !important; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

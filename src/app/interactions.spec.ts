@@ -67,6 +67,15 @@ describe('Kontrakan Izzara interactions', () => {
     }
   });
 
+  it('prefers-reduced-motion: semua section langsung tampil tanpa tersembunyi', () => {
+    const heads = [...document.querySelectorAll('main section .section-head')];
+    expect(heads.length).toBe(7);
+    heads.forEach((el) => {
+      expect(el.classList.contains('is-revealed')).toBe(true);
+      expect(el.classList.contains('reveal')).toBe(false);
+    });
+  });
+
   it('tidak ada iframe peta, kartu lokasi statis tampil', () => {
     expect(document.querySelectorAll('iframe').length).toBe(0);
     expect(document.body.textContent).toContain('Buka Google Maps');
